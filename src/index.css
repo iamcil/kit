@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds & Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --bg-subtle-soft: rgba(245, 245, 245, 0.8);
+  --bg-faint: rgba(250, 250, 250, 0.5);
+  --bg-muted: #f5f5f5;
+  --bg-hover: #f5f5f5;
+  --bg-hover-strong: rgba(229, 229, 229, 0.7);
+  --bg-elevated: #ffffff;
+  --bg-surface-glass: rgba(255, 255, 255, 0.95);
+  --bg-banner-pill: rgba(255, 255, 255, 0.9);
+  --bg-backdrop: rgba(0, 0, 0, 0.35);
+
+  /* Borders */
+  --border-default: #e5e5e5;
+  --border-subtle: rgba(229, 229, 229, 0.7);
+  --border-strong: #d4d4d4;
+  --border-focus: #171717;
+
+  /* Text Colors */
+  --text-strong: #171717;
+  --text-primary: #171717;
+  --text-secondary: #404040;
+  --text-muted: #525252;
+  --text-subtle: #737373;
+  --text-faint: #a3a3a3;
+  --text-dim: #d4d4d4;
+
+  /* Accent & Danger */
+  --accent-bg: #171717;
+  --accent-hover: #262626;
+  --accent-fg: #ffffff;
+
+  --danger-bg: rgba(255, 241, 242, 0.9);
+  --danger-bg-soft: rgba(255, 241, 242, 0.65);
+  --danger-bg-hover: #ffe4e6;
+  --danger-border: rgba(254, 205, 211, 0.8);
+  --danger-text: #881337;
+  --danger-text-muted: #be123c;
+  --danger-icon: #be123c;
+
+  /* Layout & Spacing */
+  --titlebar-height: 2rem;
+  --sidebar-width: 16.25rem;
+  --space-page-x: 1.5rem;
+  --space-page-x-lg: 2rem;
+  --space-card: 1.5rem;
+  --space-section: 2rem;
+
+  /* Font Sizes */
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+
+  /* Border Radiuses */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg-canvas: #0a0a0a;
+  --bg-sidebar: #0f0f0f;
+  --bg-surface: #121212;
+  --bg-subtle: #141414;
+  --bg-subtle-soft: #141414;
+  --bg-faint: #0f0f0f;
+  --bg-muted: #181818;
+  --bg-hover: #1f1f1f;
+  --bg-hover-strong: #1f1f1f;
+  --bg-elevated: #242424;
+  --bg-surface-glass: rgba(20, 20, 20, 0.95);
+  --bg-banner-pill: rgba(10, 10, 10, 0.9);
+  --bg-backdrop: rgba(0, 0, 0, 0.65);
+
+  --border-default: #262626;
+  --border-subtle: rgba(38, 38, 38, 0.7);
+  --border-strong: #404040;
+  --border-focus: #d4d4d4;
+
+  --text-strong: #ffffff;
+  --text-primary: #f5f5f5;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-subtle: #a3a3a3;
+  --text-faint: #737373;
+  --text-dim: #525252;
+
+  --accent-bg: #ffffff;
+  --accent-hover: #e5e5e5;
+  --accent-fg: #0a0a0a;
+
+  --danger-bg: rgba(76, 5, 25, 0.45);
+  --danger-bg-soft: rgba(76, 5, 25, 0.3);
+  --danger-bg-hover: rgba(76, 5, 25, 0.6);
+  --danger-border: rgba(159, 18, 57, 0.6);
+  --danger-text: #ffe4e6;
+  --danger-text-muted: #fda4af;
+  --danger-icon: #fda4af;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-subtle-soft: var(--bg-subtle-soft);
+  --color-faint: var(--bg-faint);
+  --color-muted: var(--bg-muted);
+  --color-hover: var(--bg-hover);
+  --color-hover-strong: var(--bg-hover-strong);
+  --color-elevated: var(--bg-elevated);
+  --color-surface-glass: var(--bg-surface-glass);
+  --color-banner-pill: var(--bg-banner-pill);
+  --color-backdrop: var(--bg-backdrop);
+
+  --color-line: var(--border-default);
+  --color-line-subtle: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-focus: var(--border-focus);
+
+  --color-ink-strong: var(--text-strong);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-ink-faint: var(--text-faint);
+  --color-ink-dim: var(--text-dim);
+
+  --color-accent: var(--accent-bg);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-bg-soft: var(--danger-bg-soft);
+  --color-danger-bg-hover: var(--danger-bg-hover);
+  --color-danger-border: var(--danger-border);
+  --color-danger-text: var(--danger-text);
+  --color-danger-text-muted: var(--danger-text-muted);
+  --color-danger-icon: var(--danger-icon);
+
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-2xs: var(--font-size-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+  --text-2xl: var(--font-size-2xl);
+  --text-3xl: var(--font-size-3xl);
+  --text-4xl: var(--font-size-4xl);
+  --text-5xl: var(--font-size-5xl);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Strip inconsistent browser-native number spinner arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Consistent monochrome range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-default);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  border: 2px solid var(--bg-canvas);
+  cursor: pointer;
+}
+
+/* Consistent monochrome checkbox */
+input[type="checkbox"] {
+  accent-color: var(--accent-bg);
+}
+
+/* KaTeX monochrome integration */
+.kit-math .katex {
+  font-size: 1.05em;
+  color: inherit;
+}
+.kit-math .katex-display {
+  margin: 0;
+}
+
+/* Rich text editor typography inside Kit */
+.kit-richtext h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0.75rem 0 0.35rem;
+  color: var(--text-strong);
+}
+.kit-richtext h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0.65rem 0 0.3rem;
+  color: var(--text-strong);
+}
+.kit-richtext h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+  color: var(--text-strong);
+}
+.kit-richtext p {
+  margin: 0.35rem 0;
+  line-height: 1.6;
+}
+.kit-richtext ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+  margin: 0.4rem 0;
+}
+.kit-richtext ol {
+  list-style: decimal;
+  padding-left: 1.35rem;
+  margin: 0.4rem 0;
+}
+.kit-richtext blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.85rem;
+  margin: 0.5rem 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.kit-richtext pre,
+.kit-richtext code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 0.25rem;
+}
+.kit-richtext code {
+  padding: 0.1rem 0.3rem;
+}
+.kit-richtext pre {
+  padding: 0.75rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+.kit-richtext a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--text-strong);
+}
+.kit-richtext hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 0.75rem 0;
+}
