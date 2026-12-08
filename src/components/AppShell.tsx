@@ -15,11 +15,14 @@ interface AppShellProps {
 }
 
 const SUITE_DEFAULTS: Record<ToolCategory, string> = {
-  converters: "unit-converter",
+  time: "time-workspace",
   calculators: "scientific-calc",
-  generators: "id-slug-gen",
-  formatters: "rich-text-studio",
-  time: "world-clock",
+  converters: "unit-converter",
+  passwords: "password-gen",
+  writing: "rich-text-studio",
+  "dev-formats": "json-formatter",
+  "dev-utilities": "id-slug-gen",
+  "dev-time": "timestamp-conv",
 };
 
 export function AppShell({
@@ -28,7 +31,7 @@ export function AppShell({
   zoom,
   onChangeZoom,
 }: AppShellProps) {
-  const [activePage, setActivePage] = useState<AppPage>("converters");
+  const [activePage, setActivePage] = useState<AppPage>("time");
   const [selectedToolBySuite, setSelectedToolBySuite] =
     useState<Record<ToolCategory, string>>(SUITE_DEFAULTS);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -56,11 +59,11 @@ export function AppShell({
       }
 
       const map: Record<string, AppPage> = {
-        "1": "converters",
+        "1": "time",
         "2": "calculators",
-        "3": "generators",
-        "4": "formatters",
-        "5": "time",
+        "3": "converters",
+        "4": "passwords",
+        "5": "writing",
         k: "keybinds",
         K: "keybinds",
         ",": "settings",
@@ -106,6 +109,7 @@ export function AppShell({
         activePage={activePage}
         onNavigate={navigate}
         desktopOpen={desktopSidebarOpen}
+        onToggleDesktop={() => setDesktopSidebarOpen((o) => !o)}
         mobileOpen={mobileSidebarOpen}
         onCloseMobile={() => setMobileSidebarOpen(false)}
       />
@@ -113,11 +117,15 @@ export function AppShell({
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         <TopBar
           desktopSidebarOpen={desktopSidebarOpen}
-          onToggleDesktopSidebar={() => setDesktopSidebarOpen((o) => !o)}
+          onOpenDesktopSidebar={() => setDesktopSidebarOpen(true)}
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         />
 
-        <main className="flex-1 min-w-0 overflow-y-auto px-6 pb-10 pt-2 lg:px-10">
+        <main
+          className={`flex-1 min-w-0 overflow-y-auto px-6 pb-10 lg:px-10 ${
+            desktopSidebarOpen ? "pt-4 md:pt-8" : "pt-2"
+          }`}
+        >
           {renderMainContent()}
         </main>
       </div>

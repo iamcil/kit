@@ -1,9 +1,16 @@
-export type ToolCategory =
-  | "converters"
+export type PrimaryCategory =
+  | "time"
   | "calculators"
-  | "generators"
-  | "formatters"
-  | "time";
+  | "converters"
+  | "passwords"
+  | "writing";
+
+export type MoreCategory =
+  | "dev-formats"
+  | "dev-utilities"
+  | "dev-time";
+
+export type ToolCategory = PrimaryCategory | MoreCategory;
 
 export type AppPage =
   | ToolCategory
